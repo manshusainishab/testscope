@@ -6,6 +6,27 @@ transitively cover them** — by following the import graph, not directory names
 Built as a working prototype for the diff-to-test-scope mapper described in
 [kyverno/kyverno#16665](https://github.com/kyverno/kyverno/issues/16665) (Phase 2).
 
+## Install
+
+```console
+$ go install github.com/manshusainishab/testscope@latest
+```
+
+This drops the binary in `$(go env GOPATH)/bin`, which is not on `PATH` by default. If
+`testscope` comes back as *command not found*, add it:
+
+```console
+$ echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.zshrc && exec zsh
+```
+
+Or run it from a clone without installing anything:
+
+```console
+$ go run . -repo ../kyverno <files...>
+```
+
+---
+
 ```console
 $ testscope -repo ../kyverno pkg/webhooks/resource/validation/validation.go
 module     github.com/kyverno/kyverno
